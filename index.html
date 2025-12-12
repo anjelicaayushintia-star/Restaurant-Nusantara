@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Bestseler</title>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 120px;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: no-repeat center center fixed;
+            background-size: cover;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 245, 250, 0.9);
+            z-index: -1;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to right, rgb(224, 226, 227), #2b5ca0);
+            padding: 15px 40px;
+            color: #fff;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        header:hover {
+            background: linear-gradient( rgb(10, 10, 87) ) ;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-container img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8em;
+            font-weight: 700;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.15);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: 0.3s ease;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: "";
+            position: absolute;
+            width: 0%;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #fff;
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        nav ul li a:hover {
+            color: rgb(110, 139, 148);
+        }
+
+        .hero {
+            background: linear-gradient(to right, rgb(208, 208, 250), #fce1ec);
+            text-align: center;
+            color: white;
+            background: url(https://i.pinimg.com/1200x/01/75/8e/01758e1e142612c9650e182f58f80f73.jpg) center center/cover no-repeat;
+            padding: 220px 80px;
+            border-radius: 0 0 40px 40px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+
+        }
+
+        .hero h2 {
+            font-size: 2.4em;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .hero p {
+            font-size: 1.1em;
+            max-width: 600px;
+            margin: 0 auto;
+            color: whitesmoke;
+            opacity: 0.9;
+        }
+
+        .Tentang {
+            background-color: #fff;
+            max-width: 850px;
+            margin: 60px auto;
+            padding: 40px 50px;
+            border-radius: 20px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .Tentang:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .produk-section {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .produk-section h3 {
+            color: rgb(112, 112, 217);
+            font-size: 1.9em;
+            margin-bottom: 25px;
+        }
+
+        .produk-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            padding: 20px;
+        }
+
+        .produk-card {
+            background: linear-gradient(rgb(24, 24, 132), white);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: 0.3s ease;
+        }
+
+        .produk-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 15px rgba(159, 82, 82, 0.15);
+        }
+
+        .produk-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .produk-card h4 {
+            margin: 10px 0 5px;
+            color: rgb(76, 32, 126);
+        }
+
+        .contact-container {
+            max-width: 750px;
+            margin: 70px auto;
+            background: #fff;
+            padding: 40px 50px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .order-form {
+            max-width: 750px;
+            margin: 70px auto;
+            background: #fff;
+            padding: 40px 50px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .order-form h3 {
+            text-align: center;
+            color: rgb(112, 112, 217);
+            margin-bottom: 20px;
+        }
+
+        .order-form form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .order-form input,
+        .order-form textarea,
+        .order-form select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .order-form button {
+            padding: 12px;
+            background: rgb(112, 112, 217);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .order-form button:hover {
+            background: rgb(93, 93, 200);
+        }
+
+        footer {
+            background-color: rgb(24, 24, 132);
+            color: #fff;
+            text-align: center;
+            padding: 15px;
+            margin-top: 50px;
+        }
+
+        h2 {
+            color: rgb(24, 24, 132);
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="https://i.pinimg.com/736x/57/d8/0e/57d80e534b7a29a7a6a184e260f0a6c6.jpg" alt="Logo Restaurant">
+        <h1>Restaurant Nusantara</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#tentang">About</a></li>
+                <li><a href="#produk">Product</a></li>
+                <li><a href="#Pemesanan">Booking</a></li>
+                <li><a href="#kontak">Contact</a></li>      
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h2>Selamat Datang di Website Restaurant Nusantara</h2>
+        <p>Cita rasa dari berbagai daerah Indonesia dalam satu sajian yang hangat dan menggugah selera.</p>
+    </section>
+
+    <section class="Tentang" id="tentang">
+        <h2>About</h2>
+        <p><strong>Resatauarnt Nusantara</strong> adalah tempat usaha yang menyajikan berbagai jenis makanan dan minuman khas dari berbagai daerah di Indonesia, mulai dari Sabang sampai Merauke. 
+       Restoran ini mengusung konsep kuliner tradisional Indonesia yang kaya akan rempah, cita rasa, dan budaya.
+       Restaurant Nusantara tidak hanya berfungsi sebagai tempat makan, tetapi juga sebagai sarana untuk melestarikan dan memperkenalkan keanekaragaman kuliner Indonesia.
+       Setiap hidangan yang disajikan biasanya mencerminkan keunikan daerah asalnya, baik dari bahan, bumbu, cara memasak, hingga penyajiannya..</p>
+    </section>
+
+    <section class="produk-section" id="produk">
+        <h2>Menu Bestseler Makanan & Minuman Nusantara</h2>
+
+        <div class="produk-container">
+
+            <div class="produk-card">
+                <img src="https://i.pinimg.com/736x/19/8e/80/198e80ca3cdb579a45c502f88afed7c4.jpg" alt="Makanan Bestseler">
+                <h4>Rawon Daging Sapi</h4>
+                <p><strong>Category:</strong> Khas Jawa</p>
+                <p><strong>Price:</strong> Rp 25.000</p>
+            </div>
+
+            <div class="produk-card">
+                <img src="https://i.pinimg.com/1200x/a2/70/52/a27052d5b4c8c79f6c74177cdbb33b4c.jpg" alt="Makanan Bestseler">
+                <h4>Soto Banjar</h4>
+                <p><strong>Category:</strong> Khas Kalimantan</p>
+                <p><strong>Price:</strong> Rp 35.000</p>
+            </div>
+
+            <div class="produk-card">
+                <img src="https://i.pinimg.com/1200x/d6/41/a0/d641a0baebf71cf94032df80c7ab4ae7.jpg" alt="Makanan Bestseler">
+                <h4>Pempek</h4>
+                <p><strong>Category:</strong> Khas Sumatra</p>
+                <p><strong>Price:</strong> Rp 22.000</p>
+            </div>
+
+            <div class="produk-card">
+                <img src="https://i.pinimg.com/1200x/d6/41/a0/d641a0baebf71cf94032df80c7ab4ae7.jpg" alt="Makanan Bestseler">
+                <h4>Ayam Betutu</h4>
+                <p><strong>Category:</strong> Khas Bali</p>
+                <p><strong>Price:</strong> Rp 42.000</p>
+            </div>
+
+            <div class="produk-card">
+                <img src="https://i.pinimg.com/736x/c6/70/08/c67008e840d2b80704eac43fc062e0de.jpg" alt="Minuman Bestseler">
+                <h4>Wedang Ronde</h4>
+                <p><strong>Category:</strong> Khas Jawa</p>
+                <p><strong>Price:</strong> Rp 25.000</p>
+            </div>
+
+            <div class="produk-card">
+                <img src="https://i.pinimg.com/1200x/a4/f6/a3/a4f6a3d0449c828c2c878c61ff4c093f.jpg" alt="Minuman Bestseler">
+                <h4>Es LIdah Buaya</h4>
+                <p><strong>Category:</strong> Khas Kalimantan</p>
+                <p><strong>Price:</strong> Rp 20.000</p>
+            </div>
+
+            <div class="produk-card">
+                <img src="https://i.pinimg.com/1200x/04/4f/1c/044f1c50ef2a135d8f05455c2fec1ccd.jpg" alt="Minuman Bestseler">
+                <h4>Teh Talua</h4>
+                <p><strong>Category:</strong> Khas Sumatra</p>
+                <p><strong>Price:</strong> Rp 23.000</p>
+            </div>
+
+            <div class="produk-card">
+                <img src="https://i.pinimg.com/736x/5f/27/82/5f27827647d64397ec558d6040fcd184.jpg" alt="Minuman Bestseler">
+                <h4>Es Kuwut</h4>
+                <p><strong>Category:</strong> Khas Bali</p>
+                <p><strong>Price:</strong> Rp 21.000</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="order-form" id="Pemesanan">
+        <form onsubmit="alert('Terimakasih, Pesanan Anda Sedang Di Proses')">
+        <h2>Form Pemesanan Produk</h2>
+        
+        <form>
+            <label for="nama">Nama Lengkap:</label>
+            <input type="text" id="nama" name="nama" required>
+
+            <label for="alamat">Alamat Pengiriman:</label>
+            <textarea id="alamat" name="alamat" rows="3" required></textarea>
+
+            <label for="produk">Pilih Produk:</label>
+            <select id="produk" name="produk" required>
+                <option value="">-- Pilih Produk --</option>
+                <option>Rawong Daging Sapi</option>
+                <option>Soto Banjar</option>
+                <option>pempek</option>
+                <option>ayam Betutu</option>
+                <option>wedang Ronde</option>
+                <option>Es Lidah Buaya</option>
+                <option>Teh Talua</option>
+                <option>Es Kuwut</option>
+            </select>
+
+            <label for="jumlah">Jumlah:</label>
+            <input type="number" id="jumlah" name="jumlah" min="1" required>
+
+            <label for="telepon">Nomor WhatsApp:</label>
+            <input type="number" id="telepon" name="telepon" required>
+
+            <button type="submit">Pesan Sekarang</button>
+        </form>
+    </div>
+
+    <section class="contact-container" id="kontak">
+        <h2>Hubungi Kami</h2>
+        <p>Alamat: Jl. Rejell Kenangan No.24, Bandung</p>
+        <p>Telepon: <a href="tel:+6282324062009">+62 8232 4062 009</a></p>
+        <p>Email: <a href="mailto:RestaurantNusantara@gmail.com">RestaurantNusantara@gmail.com</a></p>
+    </section>
+    <footer>
+        Menu Bestseler Makanan & Minuman
+    </footer> 
+</body>
+</html>
